@@ -16,10 +16,16 @@ jobs:
       - name: Compile
         run: javac -d out src/*.java
       - name: Task 1
-        run: echo 'status' | java -cp out Main
+        run: |
+          java -cp out Main <<'EOF'
+          6
+          10 20 20 30 50 80
+          EOF
       - name: Task 2
         run: |
           java -cp out Main <<'EOF'
+          6
+          10 20 20 30 50 80
           put Aliya 15
           put Dias 25
           put Timur 90
@@ -32,6 +38,8 @@ jobs:
       - name: Task 3
         run: |
           java -cp out Main <<'EOF'
+          6
+          10 20 20 30 50 80
           put Aliya 15
           put Dias 25
           put Erlan 18

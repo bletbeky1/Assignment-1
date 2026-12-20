@@ -10,7 +10,7 @@ public class Task4 {
                 System.out.println("Error: barcode must contain 6 digits");
                 continue;
             }
-            LockerRoom room = Main.createRoom();
+            LockerRoom room = Main.createRoom(new int[] {10, 20, 20, 30, 50, 80});
             for (int i = 0; i < 6; i++) {
                 int digit = barcode.charAt(i) - '0';
                 int bagSize = (digit + 1) * 5;

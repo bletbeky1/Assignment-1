@@ -20,7 +20,7 @@ public class Task5 {
     }
 
     public static void main(String[] args) {
-        LockerRoom room = Main.createRoom();
+        LockerRoom room = Main.createRoom(new int[] {10, 20, 20, 30, 50, 80});
         test(room, "put Aliya 15", "Aliya -> locker 2 (20 l)");
         test(room, "put Erlan 18", "Erlan -> locker 3 (20 l)");
         test(room, "put Aliya 5", "Error: Aliya already has a locker");
