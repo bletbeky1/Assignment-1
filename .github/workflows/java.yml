@@ -1,0 +1,45 @@
+name: Java tests
+on:
+  push:
+    branches: [main]
+    paths: ['src/**', '.github/workflows/java.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile
+        run: javac -d out src/*.java
+      - name: Task 1
+        run: echo 'status' | java -cp out Main
+      - name: Task 2
+        run: |
+          java -cp out Main <<'EOF'
+          put Aliya 15
+          put Dias 25
+          put Timur 90
+          put Aliya 5
+          put Erlan 120
+          take Aliya
+          take Bob
+          status
+          EOF
+      - name: Task 3
+        run: |
+          java -cp out Main <<'EOF'
+          put Aliya 15
+          put Dias 25
+          put Erlan 18
+          where Dias
+          where Bob
+          report
+          EOF
+      - name: Task 4 with example digits
+        run: echo '230789' | java -cp out Task4
+      - name: Task 5
+        run: java -cp out Task5

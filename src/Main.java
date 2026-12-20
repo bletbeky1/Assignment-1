@@ -1,0 +1,46 @@
+import java.util.Scanner;
+
+public class Main {
+    public static LockerRoom createRoom() {
+        int[] sizes = {10, 20, 20, 30, 50, 80};
+        LockerRoom room = new LockerRoom(sizes.length);
+        for (int size : sizes) {
+            room.addLocker(size);
+        }
+        return room;
+    }
+
+    public static String command(LockerRoom room, String line) {
+        String[] words = line.trim().split("\\s+");
+        try {
+            if (words[0].equals("put") && words.length == 3) {
+                int size = Integer.parseInt(words[2]);
+                return room.put(new Student(words[1], size));
+            }
+            if (words[0].equals("take") && words.length == 2) {
+                return room.take(words[1]);
+            }
+            if (words[0].equals("where") && words.length == 2) {
+                return room.where(words[1]);
+            }
+            if (line.trim().equals("status")) return room.status().trim();
+            if (line.trim().equals("report")) return room.report().trim();
+            return "Error: invalid command";
+        } catch (NumberFormatException e) {
+            return "Error: invalid number";
+        } catch (IllegalArgumentException e) {
+            return "Error: " + e.getMessage();
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        LockerRoom room = createRoom();
+        while (scanner.hasNextLine()) {
+            String line = scanner.nextLine().trim();
+            if (line.equals("exit")) break;
+            if (!line.isEmpty()) System.out.println(command(room, line));
+        }
+        scanner.close();
+    }
+}
